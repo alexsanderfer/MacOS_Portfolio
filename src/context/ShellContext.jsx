@@ -4,7 +4,15 @@ const ShellContext = createContext();
 
 export const ShellProvider = ({ children }) => {
     const [currentShell, setCurrentShell] = useState(() => {
-        return localStorage.getItem('portfolio-shell') || 'MacOS';
+        const saved = localStorage.getItem('portfolio-shell');
+        if (saved) return saved;
+
+        const ua = navigator.userAgent.toLowerCase();
+        if (ua.includes('android')) return 'Android';
+        if (ua.includes('iphone') || ua.includes('ipad')) return 'iOS';
+        if (ua.includes('win')) return 'Windows';
+        if (ua.includes('linux')) return 'Linux';
+        return 'MacOS';
     });
 
     useEffect(() => {
