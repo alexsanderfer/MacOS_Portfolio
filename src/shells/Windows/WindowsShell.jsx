@@ -30,11 +30,11 @@ const WindowsShell = () => {
             <Contact />
 
             {/* Windows Taskbar */}
-            <div className="absolute bottom-0 left-0 right-0 h-14 bg-white/70 backdrop-blur-xl border-t border-white/30 flex items-center justify-center px-4 z-50">
-                <div className="flex items-center gap-1 bg-white/50 rounded-lg p-1">
+            <div className="absolute bottom-0 left-0 right-0 h-14 bg-black/20 backdrop-blur-md flex items-center justify-center px-4 z-50">
+                <div className="flex items-center gap-1 bg-[#E4E4E4]/80 backdrop-blur-xl border border-white/40 rounded-xl px-2 py-1 shadow-lg">
                     <button
                         onClick={() => setIsStartOpen(!isStartOpen)}
-                        className={`p-2 rounded-md transition-all ${isStartOpen ? 'bg-white/50' : 'hover:bg-white/50'}`}
+                        className={`p-2 rounded-md transition-all ${isStartOpen ? 'bg-black/10' : 'hover:bg-black/10'}`}
                     >
                         <img src="/images/Logo_Windows_11.webp" alt="Start" className="size-6" />
                     </button>
@@ -47,7 +47,7 @@ const WindowsShell = () => {
                     {/* Seletor de Sistema */}
                     <button
                         onClick={() => setIsSelectorOpen(!isSelectorOpen)}
-                        className="p-2 hover:bg-white/50 rounded-md transition-all"
+                        className="p-2 hover:bg-black/10 rounded-md transition-all"
                         title="Alterar sistema"
                     >
                         <img src="/images/task-view-windows11.png" alt="Sistema" className="size-8" />
@@ -57,7 +57,7 @@ const WindowsShell = () => {
 
                     <div className="flex items-center gap-2">
                         {['finder', 'contact', 'terminal'].map(appId => (
-                            <button key={appId} onClick={() => openWindow(appId)} className="p-2 hover:bg-white/50 rounded-md">
+                            <button key={appId} onClick={() => openWindow(appId)} className="p-2 hover:bg-black/10 rounded-md">
                                 <img src={`/images/${appId}.png`} alt={appId} className="size-8" />
                             </button>
                         ))}
@@ -65,7 +65,7 @@ const WindowsShell = () => {
                 </div>
 
                 {/* Relógio */}
-                <div className="absolute right-4 px-3 py-1 bg-white/50 rounded-lg text-xs font-medium">
+                <div className="absolute right-4 px-3 py-1 bg-black/10 rounded-lg text-xs font-medium text-black/80">
                     {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </div>
             </div>
