@@ -48,17 +48,17 @@ const WindowsShell = () => {
                         <img src="/images/Logo_Windows_11.webp" alt="Start" className="size-8" />
                     </button>
 
+                    {/* Pesquisar */}
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white/60 rounded-md text-gray-500 text-sm border border-white/50">
+                        🔍 Pesquisar
+                    </div>
+
                     <button
                         onClick={() => setIsSelectorOpen(true)}
                         className="p-2 rounded-md hover:bg-black/10 transition-all"
                     >
                         <img src="/images/task-view-windows11.png" alt="Switch Shell" className="size-8" />
                     </button>
-
-                    {/* Pesquisar */}
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white/60 rounded-md text-gray-500 text-sm border border-white/50">
-                         🔍 Pesquisar
-                    </div>
 
                     <div className="flex items-center gap-1 mx-2">
                         {['finder', 'contact', 'terminal'].map(appId => (
