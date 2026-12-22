@@ -13,7 +13,7 @@ const MacOSShell = () => {
     }, []);
 
     return (
-        <main>
+        <main className="relative h-screen w-screen overflow-hidden">
             <Notch/>
             <StatusBar/>
             <Navbar/>

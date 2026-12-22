@@ -4,6 +4,7 @@ import { WindowControls } from "#components/index.js";
 import { Download, FileText } from "lucide-react";
 
 const Resume = () => {
+    const isPt = typeof navigator !== 'undefined' && navigator.language?.startsWith('pt');
     const [currentLang, setCurrentLang] = useState(localStorage.getItem('cv-lang') || (isPt ? 'PT' : 'EN'));
 
     const getFileName = (lang) => lang === 'PT' ? 'curriculo-alexsander-pt.pdf' : 'curriculo-alexsander-en.pdf';
