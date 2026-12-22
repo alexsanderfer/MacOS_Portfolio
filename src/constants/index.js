@@ -43,12 +43,6 @@ const dockApps = [
         canOpen: true,
     },
     {
-        id: "safari",
-        name: "Articles",
-        icon: "safari.png",
-        canOpen: true,
-    },
-    {
         id: "contact",
         name: "Contact",
         icon: "contact.png",
@@ -59,12 +53,6 @@ const dockApps = [
         name: "Skills",
         icon: "terminal.png",
         canOpen: true,
-    },
-    {
-        id: "trash",
-        name: "Archive",
-        icon: "trash.png",
-        canOpen: false,
     },
 ];
 
@@ -221,22 +209,13 @@ const WORK_LOCATION = {
                     position: "top-10 right-20",
                 },
                 {
-                    id: 3,
-                    name: "ambrosi-placeholder.txt",
-                    icon: "/images/plain.png",
-                    kind: "file",
-                    fileType: "txt",
-                    position: "top-52 right-80",
-                    description: ["Screenshot placeholder — will add real Ambrosi screenshot later."],
-                },
-                {
                     id: 4,
                     name: "Design.fig",
                     icon: "/images/plain.png",
                     kind: "file",
                     fileType: "fig",
                     href: "https://converso.space",
-                    position: "top-60 right-20",
+                    position: "top-52 right-80",
                 },
             ],
         },
@@ -378,7 +357,7 @@ const ABOUT_LOCATION = {
             image: "",
             description: [
                 "Hey! I'm Alexsander 👋, a Full Stack developer building web and Android applications for own projects and freelance clients.",
-                "I build websites, landing pages, web applications, and native Android apps — including booking and ordering systems for local businesses. That's what this portfolio links to when I prospect locally.",
+                "What I do for clients: websites and landing pages, web and Android applications, and booking/ordering systems for local businesses.",
                 "Stack: TypeScript, React, Next.js, Tailwind CSS, Node.js, PostgreSQL, Supabase, Kotlin, Jetpack Compose, Android. AI-assisted: Claude Code, Codex, OpenCode.",
                 "Outside of code, you'll find me tweaking layouts at 2AM, sipping overpriced coffee, or impulse-buying gadgets I absolutely convinced myself I needed 😅",
             ],

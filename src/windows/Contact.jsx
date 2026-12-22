@@ -46,11 +46,11 @@ const Contact = () => {
                     <p className="flex items-center gap-1">
                         <Phone className="icon inline-block"/>
                         <a
-                            href={whatsAppLink("351960169404", "Hello Alexsander, I would like to get in touch with you.")}
-                            title="afgouveia90@gmail.com"
+                            href={whatsAppLink("351923337992", "Hello Alexsander, I would like to get in touch with you.")}
+                            title="WhatsApp"
                             className="text-blue-600 underline"
                         >
-                            WhatsApp: +351 960 169 404
+                            WhatsApp: +351 923 337 992
                         </a>
                     </p>
 
