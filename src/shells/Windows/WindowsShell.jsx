@@ -3,6 +3,7 @@ import StartMenu from './components/StartMenu';
 import { useShell } from '../../context/ShellContext';
 import ShellSelector, { ThemeToggleIcon } from '../../shared/components/ShellSelector';
 import useWindowStore from "#store/Window.jsx";
+import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos } from "#windows";
 
 const WindowsShell = () => {
     const { openWindow } = useWindowStore();
@@ -18,6 +19,16 @@ const WindowsShell = () => {
 
             <StartMenu isOpen={isStartOpen} onClose={() => setIsStartOpen(false)} />
 
+            {/* Render Windows */}
+            <Terminal />
+            <Safari />
+            <Resume />
+            <Finder />
+            <Photos />
+            <Text />
+            <Image />
+            <Contact />
+
             {/* Windows Taskbar */}
             <div className="absolute bottom-0 left-0 right-0 h-14 bg-white/70 backdrop-blur-xl border-t border-white/30 flex items-center justify-between px-4 z-50">
                 <div className="flex items-center gap-1 bg-white/50 rounded-lg p-1">
@@ -25,7 +36,7 @@ const WindowsShell = () => {
                         onClick={() => setIsStartOpen(!isStartOpen)}
                         className={`p-2 rounded-md transition-all ${isStartOpen ? 'bg-white/50' : 'hover:bg-white/50'}`}
                     >
-                        <img src="/images/logo.svg" alt="Start" className="size-6" />
+                        <img src="/images/folder.png" alt="Start" className="size-6" />
                     </button>
                     <div className="w-px h-8 bg-black/10 mx-1" />
                     <div className="flex items-center gap-2">

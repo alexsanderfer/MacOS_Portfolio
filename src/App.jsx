@@ -32,7 +32,6 @@ const ShellSwitcher = () => {
 
     return (
         <Suspense fallback={<div className="flex h-screen items-center justify-center bg-black text-white">A carregar interface...</div>}>
-            <ShellSelector />
             {renderShell()}
         </Suspense>
     );

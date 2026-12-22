@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import ShellSelector, { ThemeToggleIcon } from '../../shared/components/ShellSelector';
 import useWindowStore from "#store/Window.jsx";
+import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos } from "#windows";
 
 const GnomeShell = () => {
     const { openWindow } = useWindowStore();
@@ -10,6 +11,16 @@ const GnomeShell = () => {
     return (
         <div className="h-screen w-screen overflow-hidden bg-[#241f31] text-white font-sans flex flex-col">
             <ShellSelector isOpen={isSelectorOpen} onClose={() => setIsSelectorOpen(false)} />
+
+            {/* Render Windows */}
+            <Terminal />
+            <Safari />
+            <Resume />
+            <Finder />
+            <Photos />
+            <Text />
+            <Image />
+            <Contact />
 
             {/* Top Bar */}
             <div className="h-8 bg-black/30 flex items-center justify-between px-4 text-sm z-50">
