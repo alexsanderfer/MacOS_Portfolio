@@ -1,19 +1,8 @@
 import React from 'react'
-import WindowWrapper from "#hoc/WindowWrapper.jsx";
-import {WindowControls} from "#components/index.js";
-import {
-    ArrowRight,
-    ChevronLeft,
-    ChevronRight,
-    Copy,
-    MoveRight,
-    PanelLeft,
-    Plus,
-    Search,
-    Share,
-    ShieldHalf
-} from "lucide-react";
-import {blogPosts} from "#constants/index.js";
+import WindowWrapper from "#hoc/WindowWrapper.jsx"
+import {Search} from "lucide-react"
+import {Share, Plus, Copy} from "lucide-react"
+import {WindowControls} from "#components"
 
 const Safari = () => {
     return (
@@ -21,17 +10,12 @@ const Safari = () => {
             <div id="window-header">
                 <WindowControls target="safari"/>
 
-                <PanelLeft className="ml-10 icon"/>
-
                 <div className="flex items-center gap-1 ml-5">
-                    <ChevronLeft className="icon"/>
-                    <ChevronRight className="icon"/>
+                    <button className="icon"><span className="sr-only">Back</span>←</button>
+                    <button className="icon"><span className="sr-only">Forward</span>→</button>
                 </div>
 
                 <div className="flex-1 flex-center gap-3">
-                    <ShieldHalf className="icon"/>
-
-
                     <div className="search">
                         <Search className="icon"/>
                         <input
@@ -51,31 +35,9 @@ const Safari = () => {
 
             <div className="blog">
                 <h2>My Developer Blog</h2>
-
                 <div className="space-y-8">
-                    {blogPosts.map((
-                        {
-                            id,
-                            image,
-                            title,
-                            date,
-                            link
-                        }
-                    ) => (
-                        <div key={id} className="blog-post">
-                            <div className="col-span-2">
-                                <img src={image} alt={title}/>
-                            </div>
-
-                            <div className="content">
-                                <p>{date}</p>
-                                <h3>{title}</h3>
-                                <a href={link} target="_blank" rel="noopener noreferrer">
-                                    Check out the full post <MoveRight className="icon-hover"/>
-                                </a>
-                            </div>
-                        </div>
-                    ))}
+                    {/* Blog posts hidden — blogPosts is now an empty array in constants */}
+                    <p className="text-center text-gray-500 py-10">No blog posts yet. Check back later.</p>
                 </div>
             </div>
         </>

@@ -58,4 +58,3 @@ const Terminal = () => {
 const TerminalWindow = WindowWrapper(Terminal, "terminal")
 
 export default TerminalWindow
-

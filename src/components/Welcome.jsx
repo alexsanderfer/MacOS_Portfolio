@@ -77,7 +77,7 @@ function Welcome() {
     return (
         <section id="welcome">
             <p ref={subTitleRef}>
-                {renderText("Hey, I'm Alexsander! Welcome to my", 'text-2xl sm:text-3xl font-georama', 100)}
+                {renderText("Hey, I'm Alexsander! Full Stack Developer — Seixal, Portugal. Web and Android apps for local businesses.", 'text-2xl sm:text-3xl font-georama', 100)}
             </p>
             <h1 ref={titleRef} className="mt-4 sm:mt-7">{renderText("portfolio", 'text-5xl sm:text-7xl md:text-9xl italic font-georama')}</h1>
         </section>
@@ -85,4 +85,3 @@ function Welcome() {
 }
 
 export default Welcome
-

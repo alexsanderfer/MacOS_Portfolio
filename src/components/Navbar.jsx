@@ -10,7 +10,7 @@ const Navbar = () => {
         <nav>
             <div>
                 <img src="/images/logo.svg" alt="logo"/>
-                <p className="font-bold">Alexsander's Portfolio</p>
+                <p className="font-bold">Alexsander Fernandes — Full Stack Developer, Seixal, Portugal</p>
 
                 <ul>
                     {navLinks.map(({id, name, type}) => (

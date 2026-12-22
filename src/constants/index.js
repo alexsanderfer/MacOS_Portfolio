@@ -38,104 +38,82 @@ const navIcons = [
 const dockApps = [
     {
         id: "finder",
-        name: "Portfolio", // was "Finder"
+        name: "Portfolio",
         icon: "finder.png",
         canOpen: true,
     },
     {
         id: "safari",
-        name: "Articles", // was "Safari"
+        name: "Articles",
         icon: "safari.png",
         canOpen: true,
     },
-    /*{
-        id: "photos",
-        name: "Gallery", // was "Photos"
-        icon: "photos.png",
-        canOpen: true,
-    },*/
     {
         id: "contact",
-        name: "Contact", // or "Get in touch"
+        name: "Contact",
         icon: "contact.png",
         canOpen: true,
     },
     {
         id: "terminal",
-        name: "Skills", // was "Terminal"
+        name: "Skills",
         icon: "terminal.png",
         canOpen: true,
     },
     {
         id: "trash",
-        name: "Archive", // was "Trash"
+        name: "Archive",
         icon: "trash.png",
         canOpen: false,
     },
 ];
 
-const blogPosts = [
-    {
-        id: 1,
-        date: "Dec 10, 2025",
-        title:
-            "This Portfolio was made with React JS and others techologies",
-        image: "/images/blog1.png",
-        link: "",
-    },
-];
+const blogPosts = [];
 
 const techStack = [
     {
         category: "Frontend",
-        items: ["React.js", "Next.js", "TypeScript"],
-    },
-    {
-        category: "Mobile",
-        items: ["React Native", "Expo", "Kotlin", "Java", "Flutter"],
-    },
-    {
-        category: "Styling",
-        items: ["Tailwind CSS", "Sass", "CSS"],
+        items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS"],
     },
     {
         category: "Backend",
-        items: ["Node.js", "Express", "NestJS"],
+        items: ["Node.js", "REST APIs"],
     },
     {
         category: "Database",
-        items: ["MongoDB", "Firebase", "Supabase", "MySQL"],
+        items: ["PostgreSQL", "Supabase", "SQL"],
     },
     {
-        category: "Dev Tools",
-        items: ["Git", "GitHub", "Android Studio", "IntelliJ IDEA"],
+        category: "Mobile",
+        items: ["Kotlin", "Jetpack Compose", "Android", "Java"],
+    },
+    {
+        category: "Tools",
+        items: ["Git", "GitHub", "Android Studio"],
+    },
+    {
+        category: "AI-Assisted Development",
+        items: ["Claude Code", "Codex", "OpenCode"],
     },
 ];
 
 const socials = [
     {
         id: 1,
-        text: "Github",
+        text: "GitHub",
         icon: "/icons/github.svg",
         bg: "#f4656b",
         link: "https://github.com/alexsanderfer",
     },
     {
         id: 2,
-        text: "Platform",
-        icon: "/icons/atom.svg",
-        bg: "#4bcb63",
-        link: "",
-    },
-    {
-        id: 3,
         text: "Twitter/X",
         icon: "/icons/twitter.svg",
         bg: "#ff866b",
         link: "https://x.com/_alexsanderfer",
     },
     {
-        id: 4,
+        id: 3,
         text: "LinkedIn",
         icon: "/icons/linkedin.svg",
         bg: "#05b6f6",
@@ -143,8 +121,7 @@ const socials = [
     },
 ];
 
-// Add a CONTACT_EMAIL constant here (update the placeholder with your real email)
-const CONTACT_EMAIL = "your.email@example.com";
+const CONTACT_EMAIL = "afgouveia90@gmail.com";
 
 const photosLinks = [
     {
@@ -212,14 +189,66 @@ const WORK_LOCATION = {
     icon: "/icons/work.svg",
     kind: "folder",
     children: [
-        // ▶ Project 1
+        // ▶ Project 1 — Ambrosi
         {
             id: 1,
+            name: "Ambrosi",
+            icon: "/images/folder.png",
+            kind: "folder",
+            position: "top-10 left-5",
+            windowPosition: "top-[5vh] left-5",
+            children: [
+                {
+                    id: 1,
+                    name: "Ambrosi.txt",
+                    icon: "/images/txt.png",
+                    kind: "file",
+                    fileType: "txt",
+                    position: "top-5 left-10",
+                    description: [
+                        "Ambrosi is a web platform for immersive romantic roleplay and AI companionship with custom characters.",
+                        "Built with Next.js, TypeScript, and Supabase (auth, database, admin/moderation dashboard, credits system, character creation studio, and per-conversation personas).",
+                        "Currently in testing phase — no paying users yet. Live at https://converso.space",
+                    ],
+                },
+                {
+                    id: 2,
+                    name: "converso.space",
+                    icon: "/images/safari.png",
+                    kind: "file",
+                    fileType: "url",
+                    href: "https://converso.space",
+                    position: "top-10 right-20",
+                },
+                {
+                    id: 3,
+                    name: "ambrosi-placeholder.txt",
+                    icon: "/images/plain.png",
+                    kind: "file",
+                    fileType: "txt",
+                    position: "top-52 right-80",
+                    description: ["Screenshot placeholder — will add real Ambrosi screenshot later."],
+                },
+                {
+                    id: 4,
+                    name: "Design.fig",
+                    icon: "/images/plain.png",
+                    kind: "file",
+                    fileType: "fig",
+                    href: "https://converso.space",
+                    position: "top-60 right-20",
+                },
+            ],
+        },
+
+        // ▶ Project 2 — My Trucker Diary
+        {
+            id: 2,
             name: "My Trucker Diary",
             icon: "/images/folder.png",
             kind: "folder",
-            position: "top-10 left-5", // icon position inside Finder
-            windowPosition: "top-[5vh] left-5", // optional: Finder window position
+            position: "top-52 right-80",
+            windowPosition: "top-[20vh] left-7",
             children: [
                 {
                     id: 1,
@@ -227,21 +256,11 @@ const WORK_LOCATION = {
                     icon: "/images/txt.png",
                     kind: "file",
                     fileType: "txt",
-                    position: "top-5 left-10",
+                    position: "top-5 right-10",
                     description: [
-                        "My Trucker Diary is a robust digital assistant for truck drivers, enabling complete work journey management, including mileage, cargo, and rest times.",
-                        "Features: Trip Management (Detailed Records, Mileage Control), Driver Dashboard (Real-time Status, Journey Counters), PDF Reports, and Community Feed.",
-                        "Tech Stack: Kotlin, Jetpack Compose (Material 3), MVVM, Koin, Firebase (Firestore, Auth, Storage), Google Play Services, and Jetpack DataStore.",
+                        "My Trucker Diary is a native Android app for truck drivers to manage their work journeys — mileage, cargo, rest times, trip records, and driver dashboard with real-time status and journey counters.",
+                        "Tech stack: Kotlin, Jetpack Compose (Material 3), MVVM, Koin, Google Play Services, Jetpack DataStore. Native Android — not React Native, not on the Play Store yet. Still in development.",
                     ],
-                },
-                {
-                    id: 2,
-                    name: "mytruckdiary.com",
-                    icon: "/images/safari.png",
-                    kind: "file",
-                    fileType: "url",
-                    href: "https://mytruckdiary.com",
-                    position: "top-10 right-20",
                 },
                 {
                     id: 3,
@@ -250,51 +269,31 @@ const WORK_LOCATION = {
                     kind: "file",
                     fileType: "img",
                     position: "top-52 right-80",
-                    imageUrl: "",
-                },
-                {
-                    id: 4,
-                    name: "Design.fig",
-                    icon: "/images/plain.png",
-                    kind: "file",
-                    fileType: "fig",
-                    href: "https://google.com",
-                    position: "top-60 right-20",
+                    imageUrl: "/images/truck.png",
                 },
             ],
         },
 
-        // ▶ Project 2
+        // ▶ Project 3 — Cash Flow Management Tool
         {
-            id: 2,
+            id: 3,
             name: "Cash Flow Management Tool",
             icon: "/images/folder.png",
             kind: "folder",
-            position: "top-52 right-80",
-            windowPosition: "top-[20vh] left-7",
+            position: "top-10 left-80",
+            windowPosition: "top-[33vh] left-7",
             children: [
                 {
                     id: 1,
-                    name: "Cash Flow - Expenses App.txt",
+                    name: "Cash Flow Management Tool.txt",
                     icon: "/images/txt.png",
                     kind: "file",
                     fileType: "txt",
-                    position: "top-5 right-10",
+                    position: "top-5 left-10",
                     description: [
-                        "lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-                        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-                        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-                        "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+                        "A web application for tracking personal or small-business cash flow — income, expenses, categories, and visual summaries.",
+                        "Tech stack: React, TypeScript, Node.js, PostgreSQL.",
                     ],
-                },
-                {
-                    id: 2,
-                    name: "cashflow.io",
-                    icon: "/images/safari.png",
-                    kind: "file",
-                    fileType: "url",
-                    href: "https://google.com",
-                    position: "top-20 left-20",
                 },
                 {
                     id: 3,
@@ -303,51 +302,31 @@ const WORK_LOCATION = {
                     kind: "file",
                     fileType: "img",
                     position: "top-52 left-80",
-                    imageUrl: "",
-                },
-                {
-                    id: 4,
-                    name: "Design.fig",
-                    icon: "/images/plain.png",
-                    kind: "file",
-                    fileType: "fig",
-                    href: "https://google.com",
-                    position: "top-60 left-5",
+                    imageUrl: "/images/budget.png",
                 },
             ],
         },
 
-        // ▶ Project 3
+        // ▶ Project 4 — Shop Listly App
         {
-            id: 3,
+            id: 4,
             name: "Shop Listly App",
             icon: "/images/folder.png",
             kind: "folder",
-            position: "top-10 left-80",
-            windowPosition: "top-[33vh] left-7",
+            position: "top-45 right-10",
+            windowPosition: "top-[10vh] right-9",
             children: [
                 {
                     id: 1,
-                    name: "Shop List App.txt",
+                    name: "Shop Listly App.txt",
                     icon: "/images/txt.png",
                     kind: "file",
                     fileType: "txt",
                     position: "top-5 left-10",
                     description: [
-                        "lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-                        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-                        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-                        "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+                        "Shop Listly is a native Android app I built for my mother, who always forgets what to buy. Offline-first shopping lists, no accounts, no sync — just local storage on the device.",
+                        "Tech stack: Kotlin, Jetpack Compose, Material 3, Room database. Native Android, not React Native.",
                     ],
-                },
-                {
-                    id: 2,
-                    name: "shop-listly-app.com",
-                    icon: "/images/safari.png",
-                    kind: "file",
-                    fileType: "url",
-                    href: "https://google.com",
-                    position: "top-10 right-20",
                 },
                 {
                     id: 3,
@@ -357,68 +336,6 @@ const WORK_LOCATION = {
                     fileType: "img",
                     position: "top-52 right-80",
                     imageUrl: "",
-                },
-                {
-                    id: 4,
-                    name: "Design.fig",
-                    icon: "/images/plain.png",
-                    kind: "file",
-                    fileType: "fig",
-                    href: "https://google.com",
-                    position: "top-60 right-20",
-                },
-            ],
-        },
-
-        // ▶ Project 4
-        {
-            id: 4,
-            name: "ConversoAI",
-            icon: "/images/folder.png",
-            kind: "folder",
-            position: "top-45 right-10",
-            windowPosition: "top-[10vh] right-9",
-            children: [
-                {
-                    id: 1,
-                    name: "ConversoAI.txt",
-                    icon: "/images/txt.png",
-                    kind: "file",
-                    fileType: "txt",
-                    position: "top-5 left-10",
-                    description: [
-                        "lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-                        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-                        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-                        "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-                    ],
-                },
-                {
-                    id: 2,
-                    name: "converso-ai.com",
-                    icon: "/images/safari.png",
-                    kind: "file",
-                    fileType: "url",
-                    href: "https://saas-app-delta-navy.vercel.app/",
-                    position: "top-10 right-20",
-                },
-                {
-                    id: 3,
-                    name: "converso-ai.png",
-                    icon: "/images/image.png",
-                    kind: "file",
-                    fileType: "img",
-                    position: "top-52 right-80",
-                    imageUrl: "",
-                },
-                {
-                    id: 4,
-                    name: "Design.fig",
-                    icon: "/images/plain.png",
-                    kind: "file",
-                    fileType: "fig",
-                    href: "https://saas-app-delta-navy.vercel.app/",
-                    position: "top-60 right-20",
                 },
             ],
         },
@@ -457,13 +374,13 @@ const ABOUT_LOCATION = {
             kind: "file",
             fileType: "txt",
             position: "top-60 left-5",
-            subtitle: "Meet the Developer Behind the Code",
+            subtitle: "Full Stack Developer — Seixal, Portugal",
             image: "",
             description: [
-                "Hey! I’m Alexsander 👋, a web developer who enjoys building sleek, interactive websites that actually work well.",
-                "I specialize in Kotlin, Java, React, and Next.js—and I love making things feel smooth, fast, and just a little bit delightful.",
-                "I’m big on clean UI, good UX, and writing code that doesn’t need a search party to debug.",
-                "Outside of dev work, you'll find me tweaking layouts at 2AM, sipping overpriced coffee, or impulse-buying gadgets I absolutely convinced myself I needed 😅",
+                "Hey! I'm Alexsander 👋, a Full Stack developer building web and Android applications for own projects and freelance clients.",
+                "I build websites, landing pages, web applications, and native Android apps — including booking and ordering systems for local businesses. That's what this portfolio links to when I prospect locally.",
+                "Stack: TypeScript, React, Next.js, Tailwind CSS, Node.js, PostgreSQL, Supabase, Kotlin, Jetpack Compose, Android. AI-assisted: Claude Code, Codex, OpenCode.",
+                "Outside of code, you'll find me tweaking layouts at 2AM, sipping overpriced coffee, or impulse-buying gadgets I absolutely convinced myself I needed 😅",
             ],
         },
     ],
@@ -478,12 +395,17 @@ const RESUME_LOCATION = {
     children: [
         {
             id: 1,
-            name: "Resume.pdf",
+            name: "Curriculo-Alexsander-PT.pdf",
             icon: "/images/pdf.png",
             kind: "file",
             fileType: "pdf",
-            // you can add `href` if you want to open a hosted resume
-            // href: "/your/resume/path.pdf",
+        },
+        {
+            id: 2,
+            name: "Curriculo-Alexsander-EN.pdf",
+            icon: "/images/pdf.png",
+            kind: "file",
+            fileType: "pdf",
         },
     ],
 };
