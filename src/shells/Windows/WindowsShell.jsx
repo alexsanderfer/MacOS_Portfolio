@@ -36,7 +36,7 @@ const WindowsShell = () => {
                         onClick={() => setIsStartOpen(!isStartOpen)}
                         className={`p-2 rounded-md transition-all ${isStartOpen ? 'bg-white/50' : 'hover:bg-white/50'}`}
                     >
-                        <img src="/images/folder.png" alt="Start" className="size-6" />
+                        <img src="/images/Logo_Windows_11.webp" alt="Start" className="size-6" />
                     </button>
                     <div className="w-px h-8 bg-black/10 mx-1" />
                     <div className="flex items-center gap-2">
