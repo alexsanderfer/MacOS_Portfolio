@@ -1,6 +1,5 @@
 import React from 'react'
 import {locations} from "#constants/index.js";
-import clsx from "clsx";
 import {useGSAP} from "@gsap/react";
 import {Draggable} from "gsap/Draggable";
 import useWindowStore from "#store/Window.jsx";
@@ -22,11 +21,11 @@ const Home = () => {
 
 
     return (
-        <section id="home" className="p-8 grid grid-cols-6 gap-6">
+        <section id="home" className="p-8 grid grid-cols-6 gap-6 absolute top-16 left-0 w-full z-10 pt-20">
             {projects.map((project) => (
                 <div
                     key={project.id}
-                    className="flex flex-col items-center gap-2 cursor-pointer group"
+                    className="folder flex flex-col items-center gap-2 cursor-pointer group"
                     onClick={() => handleFolderClick(project)}
                 >
                     <img src="/images/folder.png" alt={project.name} className="size-16 group-hover:opacity-80 transition-opacity" />

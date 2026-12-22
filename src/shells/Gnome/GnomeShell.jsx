@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import ShellSelector, { ThemeToggleIcon } from '../../shared/components/ShellSelector';
 import useWindowStore from "#store/Window.jsx";
 import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos } from "#windows";
+import { Home, Introduction } from "#components";
 
 const GnomeShell = () => {
     const { openWindow } = useWindowStore();
@@ -29,17 +30,9 @@ const GnomeShell = () => {
             </div>
 
             {/* Desktop Area */}
-            <div className="flex-1 flex items-center justify-center">
-                <div className="grid grid-cols-4 gap-8">
-                     {apps.map(appId => (
-                        <button key={appId} onClick={() => openWindow(appId)} className="flex flex-col items-center gap-2">
-                            <div className="size-24 rounded-2xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all">
-                                <img src={`/images/${appId}.png`} alt={appId} className="size-16" />
-                            </div>
-                            <span className="text-sm capitalize">{appId}</span>
-                        </button>
-                    ))}
-                </div>
+            <div className="flex-1 relative">
+                <Introduction />
+                <Home />
             </div>
 
             {/* GNOME Dock (Dash to Dock) */}

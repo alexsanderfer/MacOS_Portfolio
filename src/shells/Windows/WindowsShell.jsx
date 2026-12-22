@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import StartMenu from './components/StartMenu';
-import { useShell } from '../../context/ShellContext';
 import ShellSelector from '../../shared/components/ShellSelector';
 import useWindowStore from "#store/Window.jsx";
 import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos } from "#windows";
-import Home from '../../components/Home';
+import { Home, Introduction } from "#components";
 
 const WindowsShell = () => {
     const { openWindow } = useWindowStore();
@@ -23,6 +22,7 @@ const WindowsShell = () => {
             <ShellSelector isOpen={isSelectorOpen} onClose={() => setIsSelectorOpen(false)} />
             <div className="absolute inset-0 z-0">
                 <div className="h-full w-full bg-[url('/images/wallpaper.png')] bg-cover bg-center opacity-50" />
+                <Introduction />
                 <Home />
             </div>
 
