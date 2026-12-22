@@ -33,20 +33,20 @@ const Resume = () => {
                     <a
                         href={`/files/${getFileName('PT')}`}
                         download
-                        className={`flex flex-1 flex-col items-center gap-2 p-4 rounded-lg border ${currentLang === 'PT' ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}
+                        className={`flex flex-1 flex-col items-center gap-2 p-4 rounded-lg border ${currentLang === 'PT' ? 'bg-blue-50 border-blue-200' : 'bg-gray-100 border-gray-300'}`}
                         onClick={() => handleLangChange('PT')}
                     >
-                        <FileText className="size-8 text-blue-600" />
-                        <span className="text-sm font-medium">Português</span>
+                        <FileText className="size-8 text-blue-800" />
+                        <span className="text-sm font-bold text-gray-900">Português</span>
                     </a>
                     <a
                         href={`/files/${getFileName('EN')}`}
                         download
-                        className={`flex flex-1 flex-col items-center gap-2 p-4 rounded-lg border ${currentLang === 'EN' ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}
+                        className={`flex flex-1 flex-col items-center gap-2 p-4 rounded-lg border ${currentLang === 'EN' ? 'bg-blue-50 border-blue-200' : 'bg-gray-100 border-gray-300'}`}
                         onClick={() => handleLangChange('EN')}
                     >
-                        <FileText className="size-8 text-blue-600" />
-                        <span className="text-sm font-medium">English</span>
+                        <FileText className="size-8 text-blue-800" />
+                        <span className="text-sm font-bold text-gray-900">English</span>
                     </a>
                 </div>
 

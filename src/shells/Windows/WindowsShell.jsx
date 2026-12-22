@@ -26,9 +26,9 @@ const WindowsShell = () => {
             <ShellSelector isOpen={isSelectorOpen} onClose={() => setIsSelectorOpen(false)} />
             <div className="absolute inset-0 z-0">
                 <div className="h-full w-full bg-[url('/images/wallpaper.png')] bg-cover bg-center opacity-50" />
-                <Introduction />
-                <Home />
             </div>
+            <Introduction />
+            <Home />
 
             <StartMenu isOpen={isStartOpen} onClose={() => setIsStartOpen(false)} openWindow={openWindow} />
 

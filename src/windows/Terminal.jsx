@@ -12,12 +12,12 @@ const Terminal = () => {
                 <h2>Tech Stack</h2>
             </div>
 
-            <div className="techstack">
+            <div className="techstack text-gray-800">
                 <p>
-                    <span className="font-bold">@alexsanderfer ~ % </span>
+                    <span className="font-bold text-gray-900">@alexsanderfer ~ % </span>
                     show tech stack
                 </p>
-                <div className="label">
+                <div className="label text-gray-600 font-bold">
                     <p className="w-32">Category</p>
                     <p>Technologies</p>
                 </div>

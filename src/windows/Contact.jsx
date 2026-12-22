@@ -28,12 +28,12 @@ const Contact = () => {
                     className="w-20 rounded-full"
                 />
 
-                <h3 className="">Let's Connect</h3>
-                <p>Got an idea? A bug to squash? Or just wanna talk? I'm in.</p>
+                <h3 className="text-gray-800">Let's Connect</h3>
+                <p className="text-gray-600">Got an idea? A bug to squash? Or just wanna talk? I'm in.</p>
 
-                <div>
+                <div className="text-gray-800">
                     <p className="flex items-center gap-1">
-                        <LucideMail className="icon"/>
+                        <LucideMail className="icon text-gray-800"/>
                         <a
                             href={mailtoHref}
                             title="afgouveia90@gmail.com"
@@ -44,7 +44,7 @@ const Contact = () => {
                     </p>
 
                     <p className="flex items-center gap-1">
-                        <Phone className="icon inline-block"/>
+                        <Phone className="icon inline-block text-gray-800"/>
                         <a
                             href={whatsAppLink("351923337992", "Hello Alexsander, I would like to get in touch with you.")}
                             title="WhatsApp"
