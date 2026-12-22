@@ -13,7 +13,7 @@ const ShellSelector = () => {
     ];
 
     return (
-        <div className="fixed top-4 right-4 z-[9999] flex items-center gap-2 bg-black/80 backdrop-blur-md p-1.5 rounded-full border border-white/20 shadow-2xl overflow-hidden scale-75 sm:scale-100 origin-top-right">
+        <div className="fixed top-4 right-4 z-[9999] hidden items-center gap-2 bg-black/80 backdrop-blur-md p-1.5 rounded-full border border-white/20 shadow-2xl overflow-hidden scale-75 sm:scale-100 origin-top-right">
             <span className="pl-3 pr-1 text-[10px] uppercase tracking-widest text-white/50 font-bold hidden sm:inline">
                 Ver como:
             </span>
