@@ -10,6 +10,13 @@ const WindowsShell = () => {
     const [isStartOpen, setIsStartOpen] = useState(false);
     const [isSelectorOpen, setIsSelectorOpen] = useState(false);
 
+    // Mapeamento dos novos ícones para Windows
+    const windowsIcons = {
+        finder: 'folders.png',
+        contact: 'peoples.png',
+        terminal: 'terminal-windows.png'
+    };
+
     return (
         <div className="h-screen w-screen overflow-hidden bg-gradient-to-br from-blue-400 to-purple-500 font-sans">
             <ShellSelector isOpen={isSelectorOpen} onClose={() => setIsSelectorOpen(false)} />
@@ -58,7 +65,7 @@ const WindowsShell = () => {
                     <div className="flex items-center gap-2">
                         {['finder', 'contact', 'terminal'].map(appId => (
                             <button key={appId} onClick={() => openWindow(appId)} className="p-2 hover:bg-black/10 rounded-md">
-                                <img src={`/images/${appId}.png`} alt={appId} className="size-8" />
+                                <img src={`/images/${windowsIcons[appId]}`} alt={appId} className="size-8" />
                             </button>
                         ))}
                     </div>
