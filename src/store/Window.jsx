@@ -28,6 +28,16 @@ const useWindowStore = create(
                     win.data = null
                 }),
 
+            closeAll: () =>
+                set((state) => {
+                    Object.keys(state.windows).forEach((key) => {
+                        state.windows[key].isOpen = false;
+                        state.windows[key].zIndex = INITIAL_Z_INDEX;
+                        state.windows[key].data = null;
+                    });
+                    state.nextZIndex = INITIAL_Z_INDEX + 1;
+                }),
+
             focusWindow: (windowKey) =>
                 set((state) => {
                     const win = state.windows[windowKey];

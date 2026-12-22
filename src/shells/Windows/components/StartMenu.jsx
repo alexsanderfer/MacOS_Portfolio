@@ -6,7 +6,7 @@ const StartMenu = ({ isOpen, onClose, openWindow }) => {
     const apps = [
         { id: 'finder', name: 'File Explorer', icon: 'folder.png' },
         { id: 'contact', name: 'People', icon: 'contact.png' },
-        { id: 'terminal', name: 'Terminal', icon: 'terminal.png' },
+        { id: 'terminal', name: 'Skills', icon: 'terminal.png' },
         { id: 'safari', name: 'Browser', icon: 'safari.png' },
         { id: 'photos', name: 'Photos', icon: 'photos.png' }
     ];

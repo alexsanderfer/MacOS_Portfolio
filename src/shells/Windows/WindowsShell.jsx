@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import StartMenu from './components/StartMenu';
 import ShellSelector from '../../shared/components/ShellSelector';
 import useWindowStore from "#store/Window.jsx";
@@ -6,9 +6,13 @@ import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos } from "
 import { Home, Introduction } from "#components";
 
 const WindowsShell = () => {
-    const { openWindow } = useWindowStore();
+    const { openWindow, closeAll } = useWindowStore();
     const [isStartOpen, setIsStartOpen] = useState(false);
     const [isSelectorOpen, setIsSelectorOpen] = useState(false);
+
+    useEffect(() => {
+        closeAll();
+    }, []);
 
     // Mapeamento dos ícones para Windows
     const windowsIcons = {
@@ -47,11 +51,6 @@ const WindowsShell = () => {
                     >
                         <img src="/images/Logo_Windows_11.webp" alt="Start" className="size-8" />
                     </button>
-
-                    {/* Pesquisar */}
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white/60 rounded-md text-gray-500 text-sm border border-white/50">
-                        🔍 Pesquisar
-                    </div>
 
                     <button
                         onClick={() => setIsSelectorOpen(true)}

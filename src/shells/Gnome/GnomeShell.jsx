@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ShellSelector, { ThemeToggleIcon } from '../../shared/components/ShellSelector';
 import useWindowStore from "#store/Window.jsx";
 import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos } from "#windows";
 import { Home, Introduction } from "#components";
 
 const GnomeShell = () => {
-    const { openWindow } = useWindowStore();
+    const { openWindow, closeAll } = useWindowStore();
     const [isSelectorOpen, setIsSelectorOpen] = useState(false);
     const apps = ['finder', 'contact', 'terminal'];
+
+    useEffect(() => {
+        closeAll();
+    }, []);
 
     return (
         <div className="h-screen w-screen overflow-hidden bg-[#241f31] text-white font-sans flex flex-col">
@@ -24,8 +28,7 @@ const GnomeShell = () => {
             <Contact />
 
             {/* Top Bar */}
-            <div className="h-8 bg-black/30 flex items-center justify-between px-4 text-sm z-50">
-                <div className="font-bold">Atividades</div>
+            <div className="h-8 bg-black/30 flex items-center justify-end px-4 text-sm z-50">
                 <div>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
             </div>
 

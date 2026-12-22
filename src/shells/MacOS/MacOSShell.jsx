@@ -1,10 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {Dock, Home, Navbar, Welcome, StatusBar, HomeIndicator, Notch} from "#components";
 import {Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos} from "#windows";
-import ShellSelector from '../../shared/components/ShellSelector';
+import ShellSelector, { ThemeToggleIcon } from '../../shared/components/ShellSelector';
+import useWindowStore from "#store/Window.jsx";
 
 const MacOSShell = () => {
     const [isSelectorOpen, setIsSelectorOpen] = useState(false);
+    const { closeAll } = useWindowStore();
+
+    useEffect(() => {
+        closeAll();
+    }, []);
 
     return (
         <main>

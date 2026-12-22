@@ -56,8 +56,6 @@ const dockApps = [
     },
 ];
 
-const blogPosts = [];
-
 const techStack = [
     {
         category: "Frontend",

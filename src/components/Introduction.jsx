@@ -71,9 +71,15 @@ function Introduction() {
 
     return (
         <section id="introduction" className="flex flex-col items-center justify-center h-screen pointer-events-none">
-            <p ref={subTitleRef} className="text-white text-center">
-                {renderText("Hey, I'm Alexsander! Full Stack Developer — Seixal, Portugal. Web and Android apps for local businesses.", 'text-2xl sm:text-3xl font-georama', 100)}
+            <h1 className="text-4xl font-bold text-white mb-2">Alexsander</h1>
+            <h2 className="text-2xl text-gray-300 mb-6">Full Stack Developer</h2>
+            <p ref={subTitleRef} className="text-white text-center mb-8 max-w-lg">
+                {renderText("Seixal, Portugal. Web and Android apps for local businesses.", 'text-lg font-georama', 100)}
             </p>
+            <div className="flex gap-4 pointer-events-auto">
+                <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">View Projects</button>
+                <a href="/resume/Curriculo-Alexsander-PT.pdf" download className="px-6 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 transition">Download CV</a>
+            </div>
         </section>
     )
 }
