@@ -30,7 +30,7 @@ const WindowsShell = () => {
             <Contact />
 
             {/* Windows Taskbar */}
-            <div className="absolute bottom-0 left-0 right-0 h-14 bg-white/70 backdrop-blur-xl border-t border-white/30 flex items-center justify-between px-4 z-50">
+            <div className="absolute bottom-0 left-0 right-0 h-14 bg-white/70 backdrop-blur-xl border-t border-white/30 flex items-center justify-center px-4 z-50">
                 <div className="flex items-center gap-1 bg-white/50 rounded-lg p-1">
                     <button
                         onClick={() => setIsStartOpen(!isStartOpen)}
@@ -38,7 +38,17 @@ const WindowsShell = () => {
                     >
                         <img src="/images/Logo_Windows_11.webp" alt="Start" className="size-6" />
                     </button>
+
+                    {/* Pesquisar Placeholder */}
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white/60 rounded-md text-gray-500 text-sm">
+                         Pesquisar
+                    </div>
+
+                    {/* Seletor de Sistema */}
+                    <ThemeToggleIcon onClick={() => setIsSelectorOpen(!isSelectorOpen)} />
+
                     <div className="w-px h-8 bg-black/10 mx-1" />
+
                     <div className="flex items-center gap-2">
                         {['finder', 'contact', 'terminal'].map(appId => (
                             <button key={appId} onClick={() => openWindow(appId)} className="p-2 hover:bg-white/50 rounded-md">
@@ -47,11 +57,10 @@ const WindowsShell = () => {
                         ))}
                     </div>
                 </div>
-                <div className="flex items-center gap-2">
-                    <ThemeToggleIcon onClick={() => setIsSelectorOpen(!isSelectorOpen)} />
-                    <div className="px-3 py-1 bg-white/50 rounded-lg text-xs font-medium">
-                        {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                    </div>
+
+                {/* Relógio */}
+                <div className="absolute right-4 px-3 py-1 bg-white/50 rounded-lg text-xs font-medium">
+                    {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </div>
             </div>
         </div>
