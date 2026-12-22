@@ -14,7 +14,7 @@ const GnomeShell = () => {
     }, []);
 
     return (
-        <div className="h-screen w-screen overflow-hidden bg-[#241f31] text-white font-sans flex flex-col">
+        <div className="h-screen w-screen overflow-hidden bg-[#241f31] text-gray-100 font-sans flex flex-col">
             <ShellSelector isOpen={isSelectorOpen} onClose={() => setIsSelectorOpen(false)} />
 
             {/* Render Windows */}
@@ -28,19 +28,19 @@ const GnomeShell = () => {
             <Contact />
 
             {/* Top Bar */}
-            <div className="h-8 bg-black/30 flex items-center justify-between px-4 text-sm z-50">
-                 <div className="font-bold cursor-pointer hover:text-gray-300" onClick={() => openWindow('finder')}>Atividades</div>
+            <div className="h-8 bg-black/30 flex items-center justify-between px-4 text-sm z-50 text-gray-200">
+                 <div className="font-bold cursor-pointer hover:text-white" onClick={() => openWindow('finder')}>Atividades</div>
                 <div>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
             </div>
 
             {/* Desktop Area */}
-            <div className="flex-1 relative">
+            <div className="flex-1 relative overflow-hidden">
                 <Introduction />
                 <Home />
             </div>
 
             {/* GNOME Dock (Dash to Dock) */}
-            <div className="mb-4 mx-auto bg-black/40 backdrop-blur-md rounded-2xl p-2 flex gap-4 items-center">
+            <div className="flex-none mb-4 mx-auto bg-black/40 backdrop-blur-md rounded-2xl p-2 flex gap-4 items-center z-50">
                  {apps.map(appId => (
                     <button key={appId} onClick={() => openWindow(appId)} className="hover:bg-white/10 rounded-lg p-1">
                         <img src={`/images/${appId}.png`} alt={appId} className="size-12" />
