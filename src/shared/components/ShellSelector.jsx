@@ -19,8 +19,7 @@ const ShellSelector = ({ isOpen, onClose }) => {
         { id: 'MacOS', label: 'macOS' },
         { id: 'Windows', label: 'Windows' },
         { id: 'Linux', label: 'Linux' },
-        { id: 'Android', label: 'Android' },
-        { id: 'iOS', label: 'iOS' }
+        { id: 'Android', label: 'Android' }
     ];
 
     if (!isOpen) return null;

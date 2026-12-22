@@ -32,8 +32,11 @@ const GnomeShell = () => {
             <div className="flex-1 flex items-center justify-center">
                 <div className="grid grid-cols-4 gap-8">
                      {apps.map(appId => (
-                        <button key={appId} onClick={() => openWindow(appId)} className="size-24 rounded-2xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all">
-                            <img src={`/images/${appId}.png`} alt={appId} className="size-16" />
+                        <button key={appId} onClick={() => openWindow(appId)} className="flex flex-col items-center gap-2">
+                            <div className="size-24 rounded-2xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all">
+                                <img src={`/images/${appId}.png`} alt={appId} className="size-16" />
+                            </div>
+                            <span className="text-sm capitalize">{appId}</span>
                         </button>
                     ))}
                 </div>
@@ -42,7 +45,7 @@ const GnomeShell = () => {
             {/* GNOME Dock (Dash to Dock) */}
             <div className="mb-4 mx-auto bg-black/40 backdrop-blur-md rounded-2xl p-2 flex gap-4 items-center">
                  {apps.map(appId => (
-                    <button key={appId} onClick={() => openWindow(appId)}>
+                    <button key={appId} onClick={() => openWindow(appId)} className="hover:bg-white/10 rounded-lg p-1">
                         <img src={`/images/${appId}.png`} alt={appId} className="size-12" />
                     </button>
                 ))}
