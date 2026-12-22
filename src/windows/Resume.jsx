@@ -33,25 +33,26 @@ const Resume = () => {
                     <a
                         href={`/files/${getFileName('PT')}`}
                         download
-                        className={`flex flex-col items-center gap-2 p-3 rounded-lg border ${currentLang === 'PT' ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}
+                        className={`flex flex-1 flex-col items-center gap-2 p-4 rounded-lg border ${currentLang === 'PT' ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}
                         onClick={() => handleLangChange('PT')}
                     >
-                        <FileText className="size-6 text-blue-600" />
+                        <FileText className="size-8 text-blue-600" />
                         <span className="text-sm font-medium">Português</span>
                     </a>
                     <a
                         href={`/files/${getFileName('EN')}`}
                         download
-                        className={`flex flex-col items-center gap-2 p-3 rounded-lg border ${currentLang === 'EN' ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}
+                        className={`flex flex-1 flex-col items-center gap-2 p-4 rounded-lg border ${currentLang === 'EN' ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}
                         onClick={() => handleLangChange('EN')}
                     >
-                        <FileText className="size-6 text-blue-600" />
+                        <FileText className="size-8 text-blue-600" />
                         <span className="text-sm font-medium">English</span>
                     </a>
                 </div>
 
                 <p className="text-sm text-gray-600">
-                    Versão de download: <strong>{currentLang === 'PT' ? 'Português' : 'Inglês'}</strong>
+                    {currentLang === 'PT' ? 'Versão de download: ' : 'Download version: '}
+                    <strong>{currentLang === 'PT' ? 'Português' : 'English'}</strong>
                 </p>
             </div>
         </>
