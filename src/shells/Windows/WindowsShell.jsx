@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import StartMenu from './components/StartMenu';
 import { useShell } from '../../context/ShellContext';
-import ShellSelector, { ThemeToggleIcon } from '../../shared/components/ShellSelector';
+import ShellSelector from '../../shared/components/ShellSelector';
 import useWindowStore from "#store/Window.jsx";
 import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos } from "#windows";
 
@@ -45,7 +45,13 @@ const WindowsShell = () => {
                     </div>
 
                     {/* Seletor de Sistema */}
-                    <ThemeToggleIcon onClick={() => setIsSelectorOpen(!isSelectorOpen)} />
+                    <button
+                        onClick={() => setIsSelectorOpen(!isSelectorOpen)}
+                        className="p-2 hover:bg-white/50 rounded-md transition-all"
+                        title="Alterar sistema"
+                    >
+                        <img src="/images/task-view-windows11.png" alt="Sistema" className="size-8" />
+                    </button>
 
                     <div className="w-px h-8 bg-black/10 mx-1" />
 
