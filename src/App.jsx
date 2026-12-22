@@ -1,38 +1,49 @@
-import React from 'react'
-
-import {Dock, Home, Navbar, Welcome, StatusBar, HomeIndicator, Notch} from "#components";
-import {Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos} from "#windows"
-
-import {Draggable} from "gsap/Draggable";
+import React, { Suspense, lazy } from 'react';
+import { ShellProvider, useShell } from './context/ShellContext';
+import ShellSelector from './shared/components/ShellSelector';
+import { Draggable } from "gsap/Draggable";
 import gsap from "gsap";
 
-gsap.registerPlugin(Draggable)
+gsap.registerPlugin(Draggable);
+
+const MacOSShell = lazy(() => import('./shells/MacOS/MacOSShell'));
+const WindowsShell = lazy(() => import('./shells/Windows/WindowsShell'));
+const AndroidShell = lazy(() => import('./shells/Android/AndroidShell'));
+const GnomeShell = lazy(() => import('./shells/Gnome/GnomeShell'));
+
+const ShellSwitcher = () => {
+    const { currentShell } = useShell();
+
+    const renderShell = () => {
+        switch (currentShell) {
+            case 'MacOS':
+                return <MacOSShell />;
+            case 'Windows':
+                return <WindowsShell />;
+            case 'Android':
+                return <AndroidShell />;
+            case 'Linux':
+                return <GnomeShell />;
+            default:
+                return <MacOSShell />;
+        }
+    };
+
+
+    return (
+        <Suspense fallback={<div className="flex h-screen items-center justify-center bg-black text-white">A carregar interface...</div>}>
+            <ShellSelector />
+            {renderShell()}
+        </Suspense>
+    );
+};
 
 function App() {
     return (
-        <main>
-            <Notch/>
-            <StatusBar/>
-            <Navbar/>
-            <Welcome/>
-            <Home/>
-
-            <Dock/>
-
-            <Terminal/>
-            <Safari/>
-            <Resume/>
-            <Finder/>
-            <Photos/>
-
-            <Text/>
-            <Image/>
-
-            <Contact/>
-
-            <HomeIndicator/>
-        </main>
-    )
+        <ShellProvider>
+            <ShellSwitcher />
+        </ShellProvider>
+    );
 }
 
-export default App
+export default App;

@@ -208,15 +208,6 @@ const WORK_LOCATION = {
                     href: "https://converso.space",
                     position: "top-10 right-20",
                 },
-                {
-                    id: 4,
-                    name: "Design.fig",
-                    icon: "/images/plain.png",
-                    kind: "file",
-                    fileType: "fig",
-                    href: "https://converso.space",
-                    position: "top-52 right-80",
-                },
             ],
         },
 
