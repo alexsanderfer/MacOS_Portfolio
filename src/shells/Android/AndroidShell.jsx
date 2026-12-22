@@ -1,10 +1,12 @@
 import React from 'react';
+import ShellSelector from '../../shared/components/ShellSelector';
 
 const AndroidShell = () => {
     const apps = ['finder', 'contact', 'terminal'];
 
     return (
         <div className="h-screen w-screen overflow-hidden bg-[#F0F4F9] font-sans flex flex-col">
+            <ShellSelector />
             {/* Android Wallpaper/Theme (Simplified Material You) */}
             <div className="flex-1 p-6 grid grid-cols-4 gap-6 pt-12">
                 {apps.map(appId => (

@@ -1,8 +1,10 @@
 import React from 'react';
+import ShellSelector from '../../shared/components/ShellSelector';
 
 const GnomeShell = () => {
     return (
         <div className="h-screen w-screen overflow-hidden bg-[#241f31] text-white font-sans flex flex-col">
+            <ShellSelector />
             {/* Top Bar */}
             <div className="h-8 bg-black/30 flex items-center justify-between px-4 text-sm z-50">
                 <div className="font-bold">Atividades</div>

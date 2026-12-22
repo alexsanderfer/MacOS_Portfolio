@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import StartMenu from './components/StartMenu';
 import { useShell } from '../../context/ShellContext';
+import ShellSelector from '../../shared/components/ShellSelector';
 
 const WindowsShell = () => {
     const [isStartOpen, setIsStartOpen] = useState(false);
 
     return (
         <div className="h-screen w-screen overflow-hidden bg-gradient-to-br from-blue-400 to-purple-500 font-sans">
+            <ShellSelector />
             <div className="absolute inset-0 z-0">
                 <div className="h-full w-full bg-[url('/images/wallpaper.png')] bg-cover bg-center opacity-50" />
             </div>
