@@ -24,20 +24,23 @@ const Home = () => {
 
 
     return (
-        <section id="home">
-            <ul>
-                {projects.map((project) => (
-                    <li
-                        key={project.id}
-                        className={clsx("group folder", project.windowPosition)}
-                        onClick={() => handleFolderClick(project)}
-                    >
-                        <img src="/images/folder.png" alt={project.name}/>
-                        <p>{project.name}</p>
-                    </li>
-                ))}
-            </ul>
+        <section id="home" className="p-8 grid grid-cols-6 gap-6">
+            {projects.map((project) => (
+                <div
+                    key={project.id}
+                    className="flex flex-col items-center gap-2 cursor-pointer group"
+                    onClick={() => handleFolderClick(project)}
+                >
+                    <img src="/images/folder.png" alt={project.name} className="size-16 group-hover:opacity-80 transition-opacity" />
+                    <p className="text-white text-sm text-center bg-black/10 px-2 py-0.5 rounded">{project.name}</p>
+                </div>
+            ))}
 
+            {/* Ícone de Reciclagem */}
+            <div className="flex flex-col items-center gap-2 cursor-pointer group">
+                 <img src="/images/trash.png" alt="Recycle Bin" className="size-16 group-hover:opacity-80 transition-opacity" />
+                 <p className="text-white text-sm text-center bg-black/10 px-2 py-0.5 rounded">Recycle Bin</p>
+            </div>
         </section>
     )
 }

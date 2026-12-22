@@ -164,23 +164,26 @@ body {
     }
 
     #window-controls {
-        @apply flex gap-2;
+        @apply flex gap-0.5;
 
         .close {
-            @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer;
+            @apply size-8 flex items-center justify-center hover:bg-[#c42b1c] text-black hover:text-white cursor-pointer;
+            &:before { content: '✕'; font-size: 14px; }
         }
 
         .minimize {
-            @apply size-3.5 rounded-full bg-[#ffc030];
+            @apply size-8 flex items-center justify-center hover:bg-black/10 text-black cursor-pointer;
+            &:before { content: '—'; font-size: 14px; }
         }
 
         .maximize {
-            @apply size-3.5 rounded-full bg-[#2acb42];
+            @apply size-8 flex items-center justify-center hover:bg-black/10 text-black cursor-pointer;
+            &:before { content: '□'; font-size: 14px; }
         }
 
         @media (max-width: 640px) {
             .close, .minimize, .maximize {
-                @apply size-3;
+                @apply size-6;
             }
         }
     }

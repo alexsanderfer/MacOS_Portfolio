@@ -42,9 +42,12 @@ const Finder = () => {
 
     return (
         <>
-            <div id="window-header">
+            <div id="window-header" className="flex items-center justify-between px-2">
+                <div className="flex items-center gap-2 text-sm text-gray-700">
+                    <img src="/images/folder.png" className="size-4" alt="Icon" />
+                    <span>File Explorer</span>
+                </div>
                 <WindowControls target="finder"/>
-                <Search target="finder"/>
             </div>
 
             <div className="bg-white flex h-full">

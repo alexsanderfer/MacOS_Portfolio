@@ -39,17 +39,15 @@ const AndroidShell = () => {
                 <ThemeToggleIcon onClick={() => setIsSelectorOpen(!isSelectorOpen)} />
             </div>
 
-            {/* Render Windows (Full Screen) */}
-            <div className="absolute inset-0 z-50">
-                <Terminal />
-                <Safari />
-                <Resume />
-                <Finder />
-                <Photos />
-                <Text />
-                <Image />
-                <Contact />
-            </div>
+            {/* Render Windows */}
+            <Terminal />
+            <Safari />
+            <Resume />
+            <Finder />
+            <Photos />
+            <Text />
+            <Image />
+            <Contact />
         </div>
     );
 };

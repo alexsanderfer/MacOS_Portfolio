@@ -10,11 +10,11 @@ const WindowsShell = () => {
     const [isStartOpen, setIsStartOpen] = useState(false);
     const [isSelectorOpen, setIsSelectorOpen] = useState(false);
 
-    // Mapeamento dos novos ícones para Windows
+    // Mapeamento dos ícones para Windows
     const windowsIcons = {
-        finder: 'folders.png',
-        contact: 'peoples.png',
-        terminal: 'terminal-windows.png'
+        finder: 'folder.png',
+        contact: 'contact.png',
+        terminal: 'terminal.png'
     };
 
     return (
@@ -24,7 +24,7 @@ const WindowsShell = () => {
                 <div className="h-full w-full bg-[url('/images/wallpaper.png')] bg-cover bg-center opacity-50" />
             </div>
 
-            <StartMenu isOpen={isStartOpen} onClose={() => setIsStartOpen(false)} />
+            <StartMenu isOpen={isStartOpen} onClose={() => setIsStartOpen(false)} openWindow={openWindow} />
 
             {/* Render Windows */}
             <Terminal />
@@ -37,43 +37,41 @@ const WindowsShell = () => {
             <Contact />
 
             {/* Windows Taskbar */}
-            <div className="absolute bottom-0 left-0 right-0 h-14 bg-black/20 backdrop-blur-md flex items-center justify-center px-4 z-50">
-                <div className="flex items-center gap-1 bg-[#E4E4E4]/80 backdrop-blur-xl border border-white/40 rounded-xl px-2 py-1 shadow-lg">
+            <div className="absolute bottom-0 left-0 right-0 h-14 bg-gray-100/60 backdrop-blur-3xl border-t border-white/30 flex items-center justify-center px-4 z-50">
+                <div className="flex items-center gap-1">
                     <button
                         onClick={() => setIsStartOpen(!isStartOpen)}
-                        className={`p-2 rounded-md transition-all ${isStartOpen ? 'bg-black/10' : 'hover:bg-black/10'}`}
+                        className={`p-2 rounded-md hover:bg-black/10 transition-all ${isStartOpen ? 'bg-black/10' : ''}`}
                     >
-                        <img src="/images/Logo_Windows_11.webp" alt="Start" className="size-6" />
+                        <img src="/images/Logo_Windows_11.webp" alt="Start" className="size-8" />
                     </button>
 
-                    {/* Pesquisar Placeholder */}
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white/60 rounded-md text-gray-500 text-sm">
-                         Pesquisar
+                    {/* Pesquisar */}
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-white/60 rounded-md text-gray-500 text-sm border border-white/50">
+                         🔍 Pesquisar
                     </div>
 
-                    {/* Seletor de Sistema */}
-                    <button
-                        onClick={() => setIsSelectorOpen(!isSelectorOpen)}
-                        className="p-2 hover:bg-black/10 rounded-md transition-all"
-                        title="Alterar sistema"
-                    >
-                        <img src="/images/task-view-windows11.png" alt="Sistema" className="size-8" />
-                    </button>
-
-                    <div className="w-px h-8 bg-black/10 mx-1" />
-
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1 mx-2">
                         {['finder', 'contact', 'terminal'].map(appId => (
-                            <button key={appId} onClick={() => openWindow(appId)} className="p-2 hover:bg-black/10 rounded-md">
-                                <img src={`/images/${windowsIcons[appId]}`} alt={appId} className="size-8" />
+                            <button key={appId} onClick={() => openWindow(appId)} className="p-2 hover:bg-black/10 rounded-md transition-all group flex flex-col items-center">
+                                <img src={`/images/${windowsIcons[appId]}`} alt={appId} className="size-9" />
+                                <div className="w-1 h-1 rounded-full bg-gray-700 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                             </button>
                         ))}
                     </div>
                 </div>
 
-                {/* Relógio */}
-                <div className="absolute right-4 px-3 py-1 bg-black/10 rounded-lg text-xs font-medium text-black/80">
-                    {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                {/* Relógio e Bandeja */}
+                <div className="absolute right-4 flex items-center gap-3 px-3 py-1 bg-white/30 backdrop-blur-xl rounded-lg text-xs font-medium text-gray-800 border border-white/20">
+                    <div className="flex items-center gap-2">
+                        <span>📶</span>
+                        <span>🔊</span>
+                        <span>🔋</span>
+                    </div>
+                    <div className="flex flex-col items-end border-l border-black/10 pl-2">
+                        <span>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                        <span>{new Date().toLocaleDateString([], { day: '2-digit', month: '2-digit', year: 'numeric' })}</span>
+                    </div>
                 </div>
             </div>
         </div>
