@@ -1,5 +1,6 @@
 import {create} from "zustand";
-import {persist, immer} from "zustand/middleware";
+import {persist} from "zustand/middleware";
+import {immer} from "zustand/middleware/immer";
 import {INITIAL_Z_INDEX, WINDOW_CONFIG} from "#constants/index.js";
 
 const useWindowStore = create(
