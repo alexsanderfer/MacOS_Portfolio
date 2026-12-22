@@ -19,7 +19,7 @@ const MacOSShell = () => {
                 <Dock />
                 <div className="w-px h-8 bg-white/20" />
                 <button className="p-2 hover:bg-white/10 rounded-xl transition-all" onClick={() => setIsSelectorOpen(!isSelectorOpen)}>
-                     <img src="/images/settings.png" alt="Settings" className="size-8" />
+                     <img src="/icons/mode.svg" alt="Settings" className="size-8" />
                 </button>
             </div>
 
