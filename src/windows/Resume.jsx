@@ -7,24 +7,22 @@ const Resume = () => {
     const isPt = navigator.language?.startsWith('pt');
     const [currentLang, setCurrentLang] = useState(isPt ? 'PT' : 'EN');
 
-    const toggleLang = () => {
-        setCurrentLang(prev => prev === 'PT' ? 'EN' : 'PT');
-    };
-
     const getFileName = (lang) => lang === 'PT' ? 'Curriculo-Alexsander-PT.pdf' : 'Curriculo-Alexsander-EN.pdf';
     const filePath = `/files/${getFileName(currentLang)}`;
 
     return (
         <>
-            <div id="window-header">
-                <WindowControls target="resume"/>
-                <h2 className="text-sm font-bold">{getFileName(currentLang)}</h2>
-                <a href={filePath} download className="cursor-pointer" title="Download">
+            <div id="window-header" className="flex items-center justify-between px-4 py-2 border-b border-gray-200">
+                <div className="flex items-center">
+                    <WindowControls target="resume"/>
+                </div>
+                <h2 className="text-sm font-bold truncate flex-1 px-4 text-center">{getFileName(currentLang)}</h2>
+                <a href={filePath} download className="cursor-pointer px-2" title="Download">
                     <Download className="size-4" />
                 </a>
             </div>
 
-            <div className="p-5 space-y-6 bg-white h-full">
+            <div className="p-5 space-y-6 bg-white h-full flex flex-col">
                 <div className="flex gap-4">
                     <button
                         onClick={() => setCurrentLang('PT')}
@@ -43,7 +41,7 @@ const Resume = () => {
                 </div>
 
                 <p className="text-sm text-gray-600">
-                    O download será feito na versão {currentLang === 'PT' ? 'em Português' : 'em Inglês'}.
+                    Versão de download: <strong>{currentLang === 'PT' ? 'Português' : 'Inglês'}</strong>
                 </p>
             </div>
         </>
