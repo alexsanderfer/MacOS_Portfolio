@@ -74,7 +74,7 @@ const Finder = () => {
     )
 }
 
-const TerminalWindow = WindowWrapper(Finder, "finder")
+const FinderWindow = WindowWrapper(Finder, "finder")
 
-export default TerminalWindow
+export default FinderWindow
 

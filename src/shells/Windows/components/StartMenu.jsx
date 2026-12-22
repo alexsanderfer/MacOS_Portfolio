@@ -34,7 +34,7 @@ const StartMenu = ({ isOpen, onClose, openWindow }) => {
 
             <div className="mt-auto pt-6 border-t border-gray-200/50 flex justify-between items-center">
                 <div className="flex items-center gap-2">
-                    <div className="size-8 rounded-full bg-gray-300"></div>
+                    <img src="/images/eu.jpeg" alt="User" className="size-8 rounded-full object-cover" />
                     <span className="text-sm font-medium">Alexsander</span>
                 </div>
                 <button className="text-sm hover:bg-gray-200 p-2 rounded">⏻</button>

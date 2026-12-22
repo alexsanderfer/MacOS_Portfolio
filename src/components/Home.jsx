@@ -4,17 +4,15 @@ import clsx from "clsx";
 import {useGSAP} from "@gsap/react";
 import {Draggable} from "gsap/Draggable";
 import useWindowStore from "#store/Window.jsx";
-import useLocationStore from "#store/Location.jsx";
 
 const projects = locations.work?.children ?? [];
 
 const Home = () => {
-    const {setActiveLocation} = useLocationStore()
     const {openWindow} = useWindowStore()
 
     const handleFolderClick = (project) => {
-        setActiveLocation(project)
-        openWindow("finder")
+        // Abre a janela do finder passando o projeto como dado
+        openWindow("finder", project)
     }
 
     useGSAP(() => {

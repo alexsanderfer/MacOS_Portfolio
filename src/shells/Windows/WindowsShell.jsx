@@ -4,6 +4,7 @@ import { useShell } from '../../context/ShellContext';
 import ShellSelector from '../../shared/components/ShellSelector';
 import useWindowStore from "#store/Window.jsx";
 import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos } from "#windows";
+import Home from '../../components/Home';
 
 const WindowsShell = () => {
     const { openWindow } = useWindowStore();
@@ -22,6 +23,7 @@ const WindowsShell = () => {
             <ShellSelector isOpen={isSelectorOpen} onClose={() => setIsSelectorOpen(false)} />
             <div className="absolute inset-0 z-0">
                 <div className="h-full w-full bg-[url('/images/wallpaper.png')] bg-cover bg-center opacity-50" />
+                <Home />
             </div>
 
             <StartMenu isOpen={isStartOpen} onClose={() => setIsStartOpen(false)} openWindow={openWindow} />
@@ -44,6 +46,13 @@ const WindowsShell = () => {
                         className={`p-2 rounded-md hover:bg-black/10 transition-all ${isStartOpen ? 'bg-black/10' : ''}`}
                     >
                         <img src="/images/Logo_Windows_11.webp" alt="Start" className="size-8" />
+                    </button>
+
+                    <button
+                        onClick={() => setIsSelectorOpen(true)}
+                        className="p-2 rounded-md hover:bg-black/10 transition-all"
+                    >
+                        <img src="/images/task-view-windows11.png" alt="Switch Shell" className="size-8" />
                     </button>
 
                     {/* Pesquisar */}
