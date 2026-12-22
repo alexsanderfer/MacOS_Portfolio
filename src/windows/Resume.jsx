@@ -24,20 +24,24 @@ const Resume = () => {
 
             <div className="p-5 space-y-6 bg-white h-full flex flex-col">
                 <div className="flex gap-4">
-                    <button
+                    <a
+                        href={`/files/${getFileName('PT')}`}
+                        download
+                        className={`flex flex-col items-center gap-2 p-3 rounded-lg border ${currentLang === 'PT' ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}
                         onClick={() => setCurrentLang('PT')}
-                        className={`flex items-center gap-2 p-3 rounded-lg border ${currentLang === 'PT' ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}
                     >
                         <FileText className="size-6 text-blue-600" />
                         <span className="text-sm font-medium">Português</span>
-                    </button>
-                    <button
+                    </a>
+                    <a
+                        href={`/files/${getFileName('EN')}`}
+                        download
+                        className={`flex flex-col items-center gap-2 p-3 rounded-lg border ${currentLang === 'EN' ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}
                         onClick={() => setCurrentLang('EN')}
-                        className={`flex items-center gap-2 p-3 rounded-lg border ${currentLang === 'EN' ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}`}
                     >
                         <FileText className="size-6 text-blue-600" />
                         <span className="text-sm font-medium">English</span>
-                    </button>
+                    </a>
                 </div>
 
                 <p className="text-sm text-gray-600">

@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import StartMenu from './components/StartMenu';
 import { useShell } from '../../context/ShellContext';
-import ShellSelector from '../../shared/components/ShellSelector';
+import ShellSelector, { ThemeToggleIcon } from '../../shared/components/ShellSelector';
+import useWindowStore from "#store/Window.jsx";
 
 const WindowsShell = () => {
+    const { openWindow } = useWindowStore();
     const [isStartOpen, setIsStartOpen] = useState(false);
+    const [isSelectorOpen, setIsSelectorOpen] = useState(false);
 
     return (
         <div className="h-screen w-screen overflow-hidden bg-gradient-to-br from-blue-400 to-purple-500 font-sans">
-            <ShellSelector />
+            <ShellSelector isOpen={isSelectorOpen} onClose={() => setIsSelectorOpen(false)} />
             <div className="absolute inset-0 z-0">
                 <div className="h-full w-full bg-[url('/images/wallpaper.png')] bg-cover bg-center opacity-50" />
             </div>
@@ -16,7 +19,7 @@ const WindowsShell = () => {
             <StartMenu isOpen={isStartOpen} onClose={() => setIsStartOpen(false)} />
 
             {/* Windows Taskbar */}
-            <div className="absolute bottom-0 left-0 right-0 h-14 bg-white/70 backdrop-blur-xl border-t border-white/30 flex items-center justify-center px-4 z-50">
+            <div className="absolute bottom-0 left-0 right-0 h-14 bg-white/70 backdrop-blur-xl border-t border-white/30 flex items-center justify-between px-4 z-50">
                 <div className="flex items-center gap-1 bg-white/50 rounded-lg p-1">
                     <button
                         onClick={() => setIsStartOpen(!isStartOpen)}
@@ -27,14 +30,17 @@ const WindowsShell = () => {
                     <div className="w-px h-8 bg-black/10 mx-1" />
                     <div className="flex items-center gap-2">
                         {['finder', 'contact', 'terminal'].map(appId => (
-                            <button key={appId} className="p-2 hover:bg-white/50 rounded-md">
+                            <button key={appId} onClick={() => openWindow(appId)} className="p-2 hover:bg-white/50 rounded-md">
                                 <img src={`/images/${appId}.png`} alt={appId} className="size-8" />
                             </button>
                         ))}
                     </div>
                 </div>
-                <div className="ml-auto flex items-center px-3 py-1 bg-white/50 rounded-lg text-xs font-medium">
-                    {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                <div className="flex items-center gap-2">
+                    <ThemeToggleIcon onClick={() => setIsSelectorOpen(!isSelectorOpen)} />
+                    <div className="px-3 py-1 bg-white/50 rounded-lg text-xs font-medium">
+                        {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    </div>
                 </div>
             </div>
         </div>
