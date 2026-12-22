@@ -28,7 +28,8 @@ const GnomeShell = () => {
             <Contact />
 
             {/* Top Bar */}
-            <div className="h-8 bg-black/30 flex items-center justify-end px-4 text-sm z-50">
+            <div className="h-8 bg-black/30 flex items-center justify-between px-4 text-sm z-50">
+                 <div className="font-bold cursor-pointer hover:text-gray-300" onClick={() => openWindow('finder')}>Atividades</div>
                 <div>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
             </div>
 

@@ -1,32 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ShellSelector, { ThemeToggleIcon } from '../../shared/components/ShellSelector';
 import useWindowStore from "#store/Window.jsx";
 import { Finder, Resume, Safari, Terminal, Text, Image, Contact, Photos } from "#windows";
+import { Home, Introduction } from "#components";
 
 const AndroidShell = () => {
-    const { openWindow } = useWindowStore();
+    const { openWindow, closeAll } = useWindowStore();
     const [isSelectorOpen, setIsSelectorOpen] = useState(false);
 
+    useEffect(() => {
+        closeAll();
+    }, []);
+
     return (
-        <div className="h-screen w-screen overflow-hidden bg-gray-900 text-white font-sans flex flex-col relative">
+        <div className="h-screen w-screen overflow-hidden bg-[url('/images/wallpaper.png')] bg-cover text-white font-sans flex flex-col relative">
             <ShellSelector isOpen={isSelectorOpen} onClose={() => setIsSelectorOpen(false)} />
 
             {/* Barra de Status */}
-            <div className="h-8 flex justify-between items-center px-4 text-xs font-semibold z-10">
-                <span>9:41</span>
+            <div className="h-8 flex justify-between items-center px-4 text-xs font-semibold z-10 bg-black/20">
+                <span>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                 <span>📶 🔋</span>
             </div>
 
             {/* Ecrã Inicial */}
-            <div className="flex-1 p-6 grid grid-cols-4 gap-4 content-start z-10">
-                {['finder', 'contact', 'terminal', 'photos'].map(appId => (
-                    <button key={appId} onClick={() => openWindow(appId)} className="flex flex-col items-center gap-1">
-                        <div className="size-16 rounded-2xl bg-gray-800 flex items-center justify-center shadow-lg border border-white/10 hover:scale-105 transition-all">
-                            <img src={`/images/${appId}.png`} alt={appId} className="size-10" />
-                        </div>
-                        <span className="text-xs capitalize">{appId}</span>
-                    </button>
-                ))}
+            <div className="flex-1 relative">
+                <Introduction />
+                <Home />
             </div>
 
             {/* Dock */}

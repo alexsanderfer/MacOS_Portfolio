@@ -53,6 +53,13 @@ const WindowsShell = () => {
                     </button>
 
                     <button
+                        onClick={() => openWindow('finder')}
+                        className="flex items-center gap-2 px-3 py-1.5 bg-white/60 rounded-md text-gray-500 text-sm border border-white/50 hover:bg-white/80 transition-all"
+                    >
+                        🔍 Pesquisar
+                    </button>
+
+                    <button
                         onClick={() => setIsSelectorOpen(true)}
                         className="p-2 rounded-md hover:bg-black/10 transition-all"
                     >
