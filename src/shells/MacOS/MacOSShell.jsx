@@ -21,11 +21,11 @@ const MacOSShell = () => {
             <Home/>
 
             {/* Dock integrado */}
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-white/20 backdrop-blur-md rounded-2xl p-2">
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-50 bg-white/20 backdrop-blur-md rounded-2xl p-2 flex items-center gap-2">
                 <Dock />
-                <div className="w-px h-8 bg-white/20" />
+                <div className="w-px h-12 bg-white/20" />
                 <button className="p-2 hover:bg-white/10 rounded-xl transition-all" onClick={() => setIsSelectorOpen(!isSelectorOpen)}>
-                     <img src="/icons/mode.svg" alt="Settings" className="size-8" />
+                     <img src="/icons/mode.svg" alt="Settings" className="size-10" />
                 </button>
             </div>
 
